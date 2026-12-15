@@ -8,7 +8,7 @@
 [![Styling](https://img.shields.io/badge/UI-Tailwind%20CSS%20%2B%20Framer%20Motion-38BDF8?style=for-the-badge&logo=tailwindcss&logoColor=1F1833)](https://tailwindcss.com/)
 [![Backend](https://img.shields.io/badge/Backend-FastAPI%20%2B%20SQLAlchemy-009688?style=for-the-badge&logo=fastapi&logoColor=white)](https://fastapi.tiangolo.com/)
 [![ML](https://img.shields.io/badge/Adaptive%20ML-scikit--learn%20%2B%20Beta--Binomial-F7C948?style=for-the-badge&logo=scikitlearn&logoColor=1F1833)](https://scikit-learn.org/)
-[![Deploy](https://img.shields.io/badge/Deploy-Netlify%20%2B%20Render-00C7B7?style=for-the-badge&logo=netlify&logoColor=white)](https://www.netlify.com/)
+[![Deploy](https://img.shields.io/badge/Deploy-Vercel%20%2B%20Render-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
 
 </div>
 
@@ -64,11 +64,11 @@ Unlike generic quiz apps or clinical-feeling dashboards, MindMitra adapts gently
 
 ## 🏗️ System Architecture
 
-MindMitra separates the static **React + Vite** frontend (hosted on **Netlify**) from the **FastAPI + Adaptive ML** backend and **PostgreSQL** database so that authentication, server-side answer validation, timers, caregiver access control, and ML inference remain secure and stateful.
+MindMitra separates the static **React + Vite** frontend (hosted on **Vercel**) from the **FastAPI + Adaptive ML** backend and **PostgreSQL** database so that authentication, server-side answer validation, timers, caregiver access control, and ML inference remain secure and stateful.
 
 ```mermaid
 flowchart LR
-    U["Older Adult / Caregiver Browser"] -->|HTTPS| FE["React + TypeScript + Vite (Netlify)"]
+    U["Older Adult / Caregiver Browser"] -->|HTTPS| FE["React + TypeScript + Vite (Vercel)"]
     FE -->|REST JSON + JWT Bearer Token| API["FastAPI Backend (Render / Railway)"]
     FE -->|Web Speech API| Voice["TTS Read-Aloud & Voice Input"]
 
@@ -97,7 +97,7 @@ flowchart LR
 
 ```text
 mindmitra/
-├── frontend/                   # React + TypeScript + Vite + Tailwind (Netlify)
+├── frontend/                   # React + TypeScript + Vite + Tailwind (Vercel)
 │   ├── src/
 │   │   ├── app/                # AppContext (auth, language, voice state)
 │   │   ├── components/         # AppShell, PixelArt backdrop & avatars
@@ -105,7 +105,7 @@ mindmitra/
 │   │   ├── lib/                # API client, i18n dictionary, Web Speech helpers
 │   │   ├── routes/             # Home, Play, Progress, Caregiver, Settings, About
 │   │   └── test/               # Vitest + React Testing Library suite
-│   └── netlify.toml            # SPA redirect & Vite build config
+│   └── vercel.json             # SPA rewrite & Vite build config
 ├── backend/                    # FastAPI + SQLAlchemy + Adaptive ML
 │   ├── app/
 │   │   ├── api/                # REST endpoints & role guards
@@ -139,7 +139,7 @@ npm run build
 
 ---
 
-## 🌐 Deployment (Netlify + Python Backend)
+## 🌐 Deployment (Vercel + Python Backend)
 
 1. **Deploy the FastAPI Backend** (Render, Railway, or Fly.io):
    - **Build Command**: `pip install -r backend/requirements.txt`
@@ -147,13 +147,14 @@ npm run build
    - **Environment Variables**:
      - `MINDMITRA_DATABASE_URL`: PostgreSQL connection string
      - `MINDMITRA_JWT_SECRET`: strong random 32+ character secret
-     - `MINDMITRA_CORS_ORIGINS`: your Netlify site URL (e.g. `https://mindmitra.netlify.app`)
-2. **Deploy the Frontend on Netlify**:
-   - **Base Directory**: `frontend`
+     - `MINDMITRA_CORS_ORIGINS`: your Vercel site URL (e.g. `https://mindmitra.vercel.app`)
+2. **Deploy the Frontend on Vercel**:
+   - **Root Directory**: `frontend`
+   - **Framework Preset**: `Vite`
    - **Build Command**: `npm run build`
-   - **Publish Directory**: `frontend/dist`
+   - **Output Directory**: `dist`
    - **Environment Variable**: `VITE_API_BASE_URL` = your deployed FastAPI backend URL
-   - SPA routing is pre-configured in [frontend/netlify.toml](file:///c:/mindmitra/mindmitra/frontend/netlify.toml).
+   - SPA routing is pre-configured in [frontend/vercel.json](file:///c:/mindmitra/mindmitra/frontend/vercel.json).
 
 See [docs/DEPLOYMENT.md](file:///c:/mindmitra/mindmitra/docs/DEPLOYMENT.md) and [docs/ADAPTIVE_ENGINE.md](file:///c:/mindmitra/mindmitra/docs/ADAPTIVE_ENGINE.md) for full details.
 
