@@ -1,0 +1,46 @@
+{
+  "model_version": "ml-logreg-v1",
+  "algorithm": "LogisticRegression",
+  "features": [
+    "skill_alpha_ratio",
+    "recent_accuracy",
+    "user_attempts_in_skill",
+    "question_difficulty",
+    "difficulty_gap",
+    "median_rt_sec",
+    "question_type",
+    "game"
+  ],
+  "numeric_features": [
+    "skill_alpha_ratio",
+    "recent_accuracy",
+    "user_attempts_in_skill",
+    "question_difficulty",
+    "difficulty_gap",
+    "median_rt_sec"
+  ],
+  "categorical_features": [
+    "question_type",
+    "game"
+  ],
+  "trained_at": "2026-12-15T18:44:17.907400+00:00",
+  "seed": 42,
+  "data_source": "synthetic_simulated",
+  "evaluation": {
+    "data_source": "synthetic_simulated",
+    "is_simulated": true,
+    "split_strategy": "user_grouped_holdout_25pct",
+    "train_rows": 1295,
+    "test_rows": 455,
+    "train_users": 37,
+    "test_users": 13,
+    "test_positive_rate": 0.5516,
+    "log_loss": 0.633,
+    "brier_score": 0.2213,
+    "balanced_accuracy": 0.6257,
+    "precision": 0.6545,
+    "recall": 0.7171,
+    "roc_auc": 0.6878,
+    "roc_auc_note": "ok"
+  }
+}

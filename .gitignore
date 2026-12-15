@@ -1,48 +1,29 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Python
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+*.egg-info/
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.*
-.yarn/*
-!.yarn/patches
-!.yarn/plugins
-!.yarn/releases
-!.yarn/versions
-
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-.pnpm-debug.log*
-
-# local env files
-.env*.local
+# Environment & secrets
 .env
+.env*.local
+.streamlit/secrets.toml
 
-# vercel
-.vercel
+# Local user data & databases (never commit real user records)
+data/
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+ml/data/*.csv
 
-# typescript
+# Frontend
+frontend/node_modules/
+frontend/dist/
+coverage/
 *.tsbuildinfo
-next-env.d.ts
 
-# cache
-.cache
-.eslintcache
-.turbo
-.swc
+# OS & temporary
+.DS_Store
+_upstream_MindMitra/
