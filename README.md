@@ -62,18 +62,38 @@ Unlike generic quiz apps or clinical-feeling dashboards, MindMitra adapts gently
 
 ---
 
-## 🏗️ Architecture & Project Structure
+## 🏗️ System Architecture
 
-```text
-React + TypeScript + Vite (Netlify)
-        │  HTTPS / REST (VITE_API_BASE_URL)
-        ▼
-FastAPI Backend (Python 3.12 · Render / Railway)
-  ├── Role-Aware JWT Auth (Name + 4-digit PIN, PBKDF2)
-  ├── GameService (sessions, per-question timers, hints, CSV exports)
-  ├── Adaptive Engine (Beta-Binomial + Hysteresis + scikit-learn)
-  └── SQLAlchemy 2.0 Repository (SQLite local dev / PostgreSQL prod)
+MindMitra separates the static **React + Vite** frontend (hosted on **Netlify**) from the **FastAPI + Adaptive ML** backend and **PostgreSQL** database so that authentication, server-side answer validation, timers, caregiver access control, and ML inference remain secure and stateful.
+
+```mermaid
+flowchart LR
+    U["Older Adult / Caregiver Browser"] -->|HTTPS| FE["React + TypeScript + Vite (Netlify)"]
+    FE -->|REST JSON + JWT Bearer Token| API["FastAPI Backend (Render / Railway)"]
+    FE -->|Web Speech API| Voice["TTS Read-Aloud & Voice Input"]
+
+    subgraph Backend ["FastAPI Application Services"]
+        API --> Auth["Name + 4-Digit PIN Auth (PBKDF2 + JWT)"]
+        API --> Game["GameService (Sessions, Timers, Hints, CSV)"]
+        API --> Link["Caregiver Pairing & Assignments"]
+        Game --> ML["Adaptive Engine (Beta-Binomial + scikit-learn)"]
+    end
+
+    Auth --> DB[("PostgreSQL / SQLAlchemy 2.0")]
+    Game --> DB
+    Link --> DB
+    ML --> DB
 ```
+
+### Layer Breakdown
+1. **Presentation Layer (`frontend/`)**: React 18, TypeScript, Tailwind CSS, Framer Motion, React Router, and Recharts. Communicates with the backend solely through `VITE_API_BASE_URL` with zero secrets in the client bundle.
+2. **API & Security Layer (`backend/app/api/`, `backend/app/core/`)**: FastAPI REST endpoints with Pydantic v2 validation, PBKDF2-HMAC-SHA256 PIN hashing, role-aware JWT authorization (`player` vs `caregiver`), and explicit CORS origins.
+3. **Adaptive ML Layer (`backend/app/ml/`, `ml/`)**: Combines a deterministic Beta-Binomial baseline with hysteresis and contextual response-time tracking alongside an optional calibrated `LogisticRegression` artifact (`ml/models/adaptive_model.joblib`).
+4. **Persistence Layer (`backend/app/models/`, `backend/app/repositories/`)**: SQLAlchemy 2.0 ORM with Alembic migrations, storing accounts, player profiles, caregiver links, single-use pairing codes, sessions, answer events, and per-skill adaptive states.
+
+---
+
+## 📂 Project Structure
 
 ```text
 mindmitra/
@@ -105,40 +125,6 @@ mindmitra/
 
 ---
 
-## 🚀 Local Development
-
-### Prerequisites
-- **Python 3.11+**
-- **Node.js 18+** & **npm**
-
-### 1. Backend Setup
-```bash
-pip install -r backend/requirements.txt
-
-# Optional: generate synthetic training data & fit the ML model
-python -m ml.scripts.train_model
-```
-Start the FastAPI server from the repository root:
-```powershell
-# Windows PowerShell
-$env:PYTHONPATH = "c:\mindmitra\mindmitra\backend"
-python -m uvicorn main:app --app-dir backend --reload --host 127.0.0.1 --port 8000
-```
-```bash
-# macOS / Linux
-PYTHONPATH=backend uvicorn main:app --app-dir backend --reload --port 8000
-```
-
-### 2. Frontend Setup
-```bash
-cd frontend
-npm install
-npm run dev -- --host 127.0.0.1 --port 5174
-```
-Vite automatically proxies `/api/*` requests to `http://127.0.0.1:8000`. Open **http://127.0.0.1:5174/** in your browser.
-
----
-
 ## 🧪 Testing & Verification
 
 ```bash
@@ -155,18 +141,18 @@ npm run build
 
 ## 🌐 Deployment (Netlify + Python Backend)
 
-1. **Deploy the FastAPI Backend** (e.g., Render, Railway, or Fly.io):
-   - Root directory: repository root (or `backend`)
-   - Start command: `PYTHONPATH=backend uvicorn main:app --app-dir backend --host 0.0.0.0 --port $PORT`
-   - Environment variables:
-     - `MINDMITRA_DATABASE_URL` (PostgreSQL connection string in production)
-     - `MINDMITRA_JWT_SECRET` (strong random 32+ char secret)
-     - `MINDMITRA_CORS_ORIGINS` (your Netlify site URL, e.g. `https://mindmitra.netlify.app`)
+1. **Deploy the FastAPI Backend** (Render, Railway, or Fly.io):
+   - **Build Command**: `pip install -r backend/requirements.txt`
+   - **Start Command**: `PYTHONPATH=backend uvicorn main:app --app-dir backend --host 0.0.0.0 --port $PORT`
+   - **Environment Variables**:
+     - `MINDMITRA_DATABASE_URL`: PostgreSQL connection string
+     - `MINDMITRA_JWT_SECRET`: strong random 32+ character secret
+     - `MINDMITRA_CORS_ORIGINS`: your Netlify site URL (e.g. `https://mindmitra.netlify.app`)
 2. **Deploy the Frontend on Netlify**:
-   - Base directory: `frontend`
-   - Build command: `npm run build`
-   - Publish directory: `frontend/dist`
-   - Environment variable: `VITE_API_BASE_URL=https://your-backend-url.onrender.com`
+   - **Base Directory**: `frontend`
+   - **Build Command**: `npm run build`
+   - **Publish Directory**: `frontend/dist`
+   - **Environment Variable**: `VITE_API_BASE_URL` = your deployed FastAPI backend URL
    - SPA routing is pre-configured in [frontend/netlify.toml](file:///c:/mindmitra/mindmitra/frontend/netlify.toml).
 
 See [docs/DEPLOYMENT.md](file:///c:/mindmitra/mindmitra/docs/DEPLOYMENT.md) and [docs/ADAPTIVE_ENGINE.md](file:///c:/mindmitra/mindmitra/docs/ADAPTIVE_ENGINE.md) for full details.
