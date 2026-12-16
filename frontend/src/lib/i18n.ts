@@ -260,6 +260,18 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     "4 digits (e.g. 1234)": "4 ಅಂಕಿಗಳು (ಉದಾ. 1234)",
     "Please enter your name.": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.",
     "Please enter a 4-digit PIN (numbers only).": "ದಯವಿಟ್ಟು 4-ಅಂಕಿಯ ಪಿನ್ ನಮೂದಿಸಿ (ಸಂಖ್ಯೆಗಳು ಮಾತ್ರ).",
+    "Your latest sessions in the order played.": "ನೀವು ಆಡಿದ ಕ್ರಮದಲ್ಲಿ ಇತ್ತೀಚಿನ ಸುತ್ತುಗಳು.",
+    "Sessions completed in each activity.": "ಪ್ರತಿ ಚಟುವಟಿಕೆಯಲ್ಲಿ ಪೂರ್ಣಗೊಂಡ ಸುತ್ತುಗಳು.",
+    "Skill Area": "ಕೌಶಲ್ಯ ಕ್ಷೇತ್ರ",
+    "Current Level": "ಪ್ರಸ್ತುತ ಮಟ್ಟ",
+    Accuracy: "ನಿಖರತೆ",
+    "Median Time": "ಮಧ್ಯಮ ಸಮಯ",
+    Date: "ದಿನಾಂಕ",
+    Mode: "ವಿಧಾನ",
+    Score: "ಅಂಕ",
+    Duration: "ಅವಧಿ",
+    "These figures describe game practice only. They are not clinical measurements and cannot diagnose or track dementia.":
+      "ಈ ಅಂಕಿಅಂಶಗಳು ಆಟದ ಅಭ್ಯಾಸವನ್ನು ಮಾತ್ರ ವಿವರಿಸುತ್ತವೆ. ಇವು ವೈದ್ಯಕೀಯ ಅಳತೆಗಳಲ್ಲ ಮತ್ತು ಯಾವುದೇ ರೋಗವನ್ನು ಪತ್ತೆಹಚ್ಚುವುದಿಲ್ಲ.",
 
     // Settings & About
     "Player & Accessibility Settings": "ಆಟಗಾರ ಮತ್ತು ಪ್ರವೇಶ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
@@ -529,6 +541,18 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     "4 digits (e.g. 1234)": "4 अंक (जैसे 1234)",
     "Please enter your name.": "कृपया अपना नाम दर्ज करें।",
     "Please enter a 4-digit PIN (numbers only).": "कृपया 4-अंकीय पिन दर्ज करें (केवल अंक)।",
+    "Your latest sessions in the order played.": "आपके खेले गए क्रम में हाल के सत्र।",
+    "Sessions completed in each activity.": "प्रत्येक गतिविधि में पूरे किए गए सत्र।",
+    "Skill Area": "कौशल क्षेत्र",
+    "Current Level": "वर्तमान स्तर",
+    Accuracy: "सटीकता",
+    "Median Time": "औसत समय",
+    Date: "दिनांक",
+    Mode: "मोड",
+    Score: "अंक",
+    Duration: "अवधि",
+    "These figures describe game practice only. They are not clinical measurements and cannot diagnose or track dementia.":
+      "ये आँकड़े केवल खेल अभ्यास को दर्शाते हैं। ये चिकित्सीय माप नहीं हैं और किसी बीमारी का निदान नहीं करते।",
 
     // Settings & About
     "Player & Accessibility Settings": "खिलाड़ी और सुगम्यता सेटिंग्स",

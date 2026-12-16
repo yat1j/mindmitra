@@ -119,8 +119,8 @@ export function ProgressPage() {
 
           <motion.section {...fadeUp(0.1)} className="grid grid-cols-1 lg:grid-cols-2 gap-6">
             <div className="pixel-card rounded-2xl p-6">
-              <h2 className="font-pixel text-lg text-[#FDE68A] mb-1">Score Journey</h2>
-              <p className="text-sm text-[#D8C7F2] mb-4">Your latest sessions in the order played.</p>
+              <h2 className="font-pixel text-lg text-[#FDE68A] mb-1">{tr(language, "Score Journey")}</h2>
+              <p className="text-sm text-[#D8C7F2] mb-4">{tr(language, "Your latest sessions in the order played.")}</p>
               <div className="h-64" aria-label="Score journey chart">
                 <ResponsiveContainer width="100%" height="100%">
                   <LineChart data={scoreJourney}>
@@ -148,8 +148,8 @@ export function ProgressPage() {
             </div>
 
             <div className="pixel-card rounded-2xl p-6">
-              <h2 className="font-pixel text-lg text-[#FDE68A] mb-1">Activity Mix</h2>
-              <p className="text-sm text-[#D8C7F2] mb-4">Sessions completed in each activity.</p>
+              <h2 className="font-pixel text-lg text-[#FDE68A] mb-1">{tr(language, "Activity Mix")}</h2>
+              <p className="text-sm text-[#D8C7F2] mb-4">{tr(language, "Sessions completed in each activity.")}</p>
               <div className="h-64" aria-label="Activity mix chart">
                 <ResponsiveContainer width="100%" height="100%">
                   <BarChart data={mixData}>
@@ -180,17 +180,17 @@ export function ProgressPage() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#63498C] text-sm text-[#D8C7F2]">
-                    <th className="py-2.5 pr-4">Skill Area</th>
-                    <th className="py-2.5 pr-4">Current Level</th>
-                    <th className="py-2.5 pr-4">Questions</th>
-                    <th className="py-2.5 pr-4">Accuracy</th>
-                    <th className="py-2.5">Median Time</th>
+                    <th className="py-2.5 pr-4">{tr(language, "Skill Area")}</th>
+                    <th className="py-2.5 pr-4">{tr(language, "Current Level")}</th>
+                    <th className="py-2.5 pr-4">{tr(language, "Questions")}</th>
+                    <th className="py-2.5 pr-4">{tr(language, "Accuracy")}</th>
+                    <th className="py-2.5">{tr(language, "Median Time")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#63498C]/60">
                   {progress.skills.map((sk) => (
                     <tr key={sk.skill}>
-                      <td className="py-3 pr-4 font-bold text-[#FFFDF7]">{sk.label}</td>
+                      <td className="py-3 pr-4 font-bold text-[#FFFDF7]">{tr(language, sk.label)}</td>
                       <td className="py-3 pr-4">
                         {sk.attempts === 0 ? (
                           <span className="inline-block text-xs font-semibold px-2.5 py-1 rounded-full bg-[#211433] border border-[#63498C] text-[#D8C7F2]">
@@ -198,7 +198,7 @@ export function ProgressPage() {
                           </span>
                         ) : (
                           <span className="font-semibold text-[#FDE68A]">
-                            Level {sk.current_difficulty} / 5
+                            {tr(language, "Level")} {sk.current_difficulty} / 5
                           </span>
                         )}
                       </td>
@@ -226,7 +226,7 @@ export function ProgressPage() {
             className="pixel-card rounded-2xl p-6 space-y-4"
           >
             <div className="flex flex-wrap items-center justify-between gap-3">
-              <h2 className="font-pixel text-lg text-[#FDE68A]">Recent Sessions</h2>
+              <h2 className="font-pixel text-lg text-[#FDE68A]">{tr(language, "Recent Sessions")}</h2>
               <button
                 type="button"
                 onClick={() => void api.exportProfileCsv(activeProfile.id)}
@@ -240,19 +240,19 @@ export function ProgressPage() {
               <table className="w-full text-left border-collapse">
                 <thead>
                   <tr className="border-b border-[#63498C] text-sm text-[#D8C7F2]">
-                    <th className="py-2 pr-4">Date</th>
-                    <th className="py-2 pr-4">Activity</th>
-                    <th className="py-2 pr-4">Mode</th>
-                    <th className="py-2 pr-4">Score</th>
-                    <th className="py-2">Duration</th>
+                    <th className="py-2 pr-4">{tr(language, "Date")}</th>
+                    <th className="py-2 pr-4">{tr(language, "Activity")}</th>
+                    <th className="py-2 pr-4">{tr(language, "Mode")}</th>
+                    <th className="py-2 pr-4">{tr(language, "Score")}</th>
+                    <th className="py-2">{tr(language, "Duration")}</th>
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-[#63498C]/60">
                   {progress.recent_sessions.map((s) => (
                     <tr key={s.id}>
                       <td className="py-2.5 pr-4 text-sm text-[#D8C7F2]">{s.date}</td>
-                      <td className="py-2.5 pr-4 font-semibold text-[#FFFDF7]">{s.game}</td>
-                      <td className="py-2.5 pr-4 text-[#D8C7F2]">{s.difficulty}</td>
+                      <td className="py-2.5 pr-4 font-semibold text-[#FFFDF7]">{tr(language, s.game)}</td>
+                      <td className="py-2.5 pr-4 text-[#D8C7F2]">{tr(language, s.difficulty)}</td>
                       <td className="py-2.5 pr-4 font-bold text-[#FDE68A]">
                         {s.score}% ({s.correct}/{s.total})
                       </td>
@@ -263,7 +263,7 @@ export function ProgressPage() {
               </table>
             </div>
             <p className="text-sm text-[#D8C7F2]">
-              These figures describe game practice only. They are not clinical measurements and cannot diagnose or track dementia.
+              {tr(language, "These figures describe game practice only. They are not clinical measurements and cannot diagnose or track dementia.")}
             </p>
           </motion.section>
         </>
