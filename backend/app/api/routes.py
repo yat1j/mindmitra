@@ -11,6 +11,8 @@ from app.schemas.api import (
     AnswerSubmitResponse,
     AssignedActivityCreate,
     AssignedActivityOut,
+    AssistantAskRequest,
+    AssistantAskResponse,
     AuthResponse,
     CaregiverOverviewOut,
     GameConfigOut,
@@ -36,6 +38,7 @@ from app.schemas.api import (
     SessionOut,
     TimeoutRequest,
 )
+from app.services.assistant_service import ask_mitra
 from app.services.game_service import GameService
 
 router = APIRouter(prefix="/api", tags=["mindmitra"])
@@ -409,3 +412,16 @@ def delete_assignment(
     caregiver_id: str = Depends(require_caregiver),
 ) -> None:
     _svc(request).delete_assignment(caregiver_id, assignment_id)
+
+
+# ---------- Support AI Mascot ----------
+@router.post("/assistant/ask", response_model=AssistantAskResponse)
+def assistant_ask(payload: AssistantAskRequest, request: Request) -> AssistantAskResponse:
+    settings = _svc(request).settings
+    answer, source = ask_mitra(
+        question=payload.question,
+        language=payload.language,
+        groq_api_key=settings.groq_api_key,
+        groq_model=settings.groq_model,
+    )
+    return AssistantAskResponse(answer=answer, source=source)

@@ -49,6 +49,7 @@ vi.mock("../lib/api", () => {
       createAssignment: vi.fn(),
       deleteAssignment: vi.fn(),
       exportCaregiverCsv: vi.fn(),
+      askAssistant: vi.fn(),
     },
   };
 });

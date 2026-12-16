@@ -10,6 +10,27 @@ ROOT_DIR = Path(__file__).resolve().parents[3]
 BACKEND_DIR = Path(__file__).resolve().parents[2]
 ML_MODELS_DIR = ROOT_DIR / "ml" / "models"
 
+
+def _load_dotenv_file(path: Path) -> None:
+    if not path.exists():
+        return
+    try:
+        for line in path.read_text(encoding="utf-8").splitlines():
+            stripped = line.strip()
+            if not stripped or stripped.startswith("#") or "=" not in stripped:
+                continue
+            key, val = stripped.split("=", 1)
+            key = key.strip()
+            val = val.strip().strip('"').strip("'")
+            if key and key not in os.environ:
+                os.environ[key] = val
+    except OSError:
+        pass
+
+
+_load_dotenv_file(ROOT_DIR / ".env")
+_load_dotenv_file(BACKEND_DIR / ".env")
+
 _DEV_EPHEMERAL_SECRET = secrets.token_hex(32)
 
 
@@ -75,6 +96,8 @@ class Settings:
     )
     target_success_prob: float = float(os.getenv("MINDMITRA_TARGET_SUCCESS_PROB", "0.75"))
     exploration_rate: float = float(os.getenv("MINDMITRA_EXPLORATION_RATE", "0.20"))
+    groq_api_key: str = field(default_factory=lambda: os.getenv("GROQ_API_KEY", "").strip())
+    groq_model: str = field(default_factory=lambda: os.getenv("GROQ_MODEL", "llama-3.1-8b-instant").strip())
 
     def __post_init__(self) -> None:
         if not self.database_url:

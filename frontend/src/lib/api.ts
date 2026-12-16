@@ -300,4 +300,10 @@ export const api = {
 
   deleteAssignment: (assignmentId: string) =>
     request<void>(`/api/caregiver/assignments/${assignmentId}`, { method: "DELETE" }),
+
+  askAssistant: (question: string, language: Language) =>
+    request<{ answer: string; source: "groq" | "fallback" }>("/api/assistant/ask", {
+      method: "POST",
+      body: JSON.stringify({ question, language }),
+    }),
 };

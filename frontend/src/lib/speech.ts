@@ -9,6 +9,7 @@ export function speechLocale(language: Language): string {
 export function cancelSpeech(): void {
   if (typeof window === "undefined" || !("speechSynthesis" in window)) return;
   try {
+    window.speechSynthesis.pause();
     window.speechSynthesis.cancel();
   } catch {
     // ignore

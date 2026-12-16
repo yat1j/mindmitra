@@ -304,14 +304,14 @@ export function PlayPage() {
   }, [session, submitting, feedback, language]);
 
   const handleReadAloud = useCallback(() => {
-    if (!session?.current_question) return;
+    if (!session?.current_question || !voiceFeedback) return;
     const q = session.current_question;
     const text =
       q.study_prompt && !studyHidden
         ? q.study_prompt
         : `${q.prompt}. ` + q.options.map((o, i) => `${String.fromCharCode(65 + i)}: ${o}`).join(". ");
     speakText(text, language, voiceRate);
-  }, [session, studyHidden, language, voiceRate]);
+  }, [session, studyHidden, language, voiceRate, voiceFeedback]);
 
   const handleVoiceInput = () => {
     if (!session?.current_question) return;

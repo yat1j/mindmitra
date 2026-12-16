@@ -369,3 +369,13 @@ class LinkedPlayerOut(BaseModel):
     practice_minutes: int
     assignments: list[AssignedActivityOut]
     recent_sessions: list[SessionSummaryOut]
+
+
+class AssistantAskRequest(BaseModel):
+    question: str = Field(..., min_length=1, max_length=500)
+    language: LanguageCode = "English"
+
+
+class AssistantAskResponse(BaseModel):
+    answer: str
+    source: Literal["groq", "fallback"] = "groq"

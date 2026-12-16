@@ -37,6 +37,7 @@ interface AppContextValue {
 const AppContext = createContext<AppContextValue | undefined>(undefined);
 
 const STORAGE_LANG_KEY = "mindmitra_language";
+const STORAGE_VOICE_KEY = "mindmitra_voice_feedback";
 
 export function AppProvider({ children }: { children: React.ReactNode }) {
   const [account, setAccount] = useState<Caregiver | null>(null);
@@ -45,9 +46,26 @@ export function AppProvider({ children }: { children: React.ReactNode }) {
     () => (localStorage.getItem(STORAGE_LANG_KEY) as Language) || "English"
   );
   const [voiceRate, setVoiceRate] = useState<number>(0.9);
-  const [voiceFeedback, setVoiceFeedback] = useState<boolean>(true);
+  const [voiceFeedback, setVoiceFeedbackState] = useState<boolean>(() => {
+    const saved = localStorage.getItem(STORAGE_VOICE_KEY);
+    return saved === null ? true : saved === "true";
+  });
   const [loadingAuth, setLoadingAuth] = useState<boolean>(true);
   const [backendOnline, setBackendOnline] = useState<boolean>(true);
+
+  const setVoiceFeedback = useCallback((enabled: boolean) => {
+    if (!enabled) {
+      cancelSpeech();
+    }
+    setVoiceFeedbackState(enabled);
+    localStorage.setItem(STORAGE_VOICE_KEY, String(enabled));
+  }, []);
+
+  useEffect(() => {
+    if (!voiceFeedback) {
+      cancelSpeech();
+    }
+  }, [voiceFeedback]);
 
   const setLanguage = useCallback((lang: Language) => {
     cancelSpeech();

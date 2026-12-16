@@ -15,6 +15,7 @@ import { useApp } from "../app/AppContext";
 import { tr } from "../lib/i18n";
 import type { Language } from "../types/api";
 import { PixelAvatar, PixelWorldBackdrop } from "./PixelArt";
+import { SupportMascot } from "./SupportMascot";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const {
@@ -149,6 +150,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           "MindMitra is an educational cognitive engagement platform. It is not a medical device and does not diagnose or treat medical conditions."
         )}
       </footer>
+      <SupportMascot />
     </PixelWorldBackdrop>
   );
 }
