@@ -103,7 +103,7 @@ export function PlayPage() {
 
   // Phase A (Study) & Phase B (Per-question Answer) independent timers
   useEffect(() => {
-    if (!session || session.status !== "active" || paused || feedback || questionTimedOut) return;
+    if (!session || session.status !== "active" || paused || feedback || questionTimedOut || submitting) return;
     const q = session.current_question;
     if (!q) return;
 
@@ -139,7 +139,7 @@ export function PlayPage() {
       }
     }, 1000);
     return () => window.clearInterval(id);
-  }, [session, paused, feedback, studyHidden, questionTimedOut]);
+  }, [session, paused, feedback, studyHidden, questionTimedOut, submitting]);
 
   const currentGameInfo = games.find((g) => g.name === selectedGame);
   const supportsStudyRecall =

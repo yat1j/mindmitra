@@ -89,15 +89,31 @@ def select_next_question(
 
     # Exclude questions already served in this session unless pool is exhausted
     unseen_in_session = [q for q in pool if q.id not in set(already_served_ids)]
-    candidates = unseen_in_session if unseen_in_session else pool
+    session_candidates = unseen_in_session if unseen_in_session else pool
+
+    # Duolingo-style progressive mastery:
+    # Track latest outcome per question across history (recent_events is newest-first).
+    # Prioritize unseen questions and previously wrong questions; only repeat already-mastered
+    # questions once all unseen/wrong questions in the pool have been practised.
+    last_outcome_by_qid: dict[str, bool] = {}
+    for ev in recent_events:
+        if ev.question_id not in last_outcome_by_qid:
+            last_outcome_by_qid[ev.question_id] = ev.is_correct
+
+    unseen_or_wrong = [
+        q for q in session_candidates if last_outcome_by_qid.get(q.id) is not True
+    ]
+    candidates = unseen_or_wrong if unseen_or_wrong else session_candidates
 
     # Track recent history for repetition avoidance and spaced revisit
     recent_q_ids = [e.question_id for e in recent_events[:12]]
     recent_categories = [e.category for e in recent_events[:4]]
     incorrect_older_ids = {
-        e.question_id
-        for idx, e in enumerate(recent_events)
-        if not e.is_correct and idx >= 3 and e.question_id not in set(already_served_ids)
+        qid
+        for qid, was_correct in last_outcome_by_qid.items()
+        if not was_correct
+        and qid not in set(already_served_ids)
+        and qid not in set(recent_q_ids[:2])
     }
 
     # Determine target difficulty per skill
@@ -161,7 +177,7 @@ def select_next_question(
 
         # Spaced revisit for previously missed questions (when not overridden by manual difficulty)
         if q.id in incorrect_older_ids and manual_difficulty_level is None:
-            weight *= 1.35
+            weight *= 1.8
             reason = "SPACED_REVISIT"
 
         # Under-practised skill boost in Adaptive Mix

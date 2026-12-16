@@ -462,7 +462,7 @@ class GameService:
 
     def _assign_next_question(self, session: GameSession) -> QuestionClientOut | None:
         skill_states = self.repo.get_skill_states(session.profile_id)
-        recent_events = self.repo.list_answer_events(session.household_id, session.profile_id, limit=50)
+        recent_events = self.repo.list_answer_events(session.household_id, session.profile_id, limit=200)
         seed = (
             self.settings.random_seed + session.answered_count
             if self.settings.random_seed is not None
