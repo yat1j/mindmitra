@@ -250,6 +250,16 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     "Listening... say A, B, C, D, or the answer.": "ಆಲಿಸಲಾಗುತ್ತಿದೆ... A, B, C, D ಅಥವಾ ಉತ್ತರವನ್ನು ಹೇಳಿ.",
     "Voice recognition is not supported in this browser. Please tap an option or use keys A–D.":
       "ಈ ಬ್ರೌಸರ್‌ನಲ್ಲಿ ಧ್ವನಿ ಗುರುತಿಸುವಿಕೆ ಬೆಂಬಲಿತವಾಗಿಲ್ಲ. ದಯವಿಟ್ಟು ಆಯ್ಕೆಯನ್ನು ಸ್ಪರ್ಶಿಸಿ ಅಥವಾ A–D ಕೀಗಳನ್ನು ಬಳಸಿ.",
+    Player: "ಆಟಗಾರ",
+    Caregiver: "ಪಾಲಕ",
+    "Please wait...": "ದಯವಿಟ್ಟು ನಿರೀಕ್ಷಿಸಿ...",
+    "Create Player Account": "ಆಟಗಾರರ ಖಾತೆ ರಚಿಸಿ",
+    "Sign In as Player": "ಆಟಗಾರರಾಗಿ ಸೈನ್ ಇನ್ ಮಾಡಿ",
+    "Create Caregiver Account": "ಪಾಲಕರ ಖಾತೆ ರಚಿಸಿ",
+    "Sign In as Caregiver": "ಪಾಲಕರಾಗಿ ಸೈನ್ ಇನ್ ಮಾಡಿ",
+    "4 digits (e.g. 1234)": "4 ಅಂಕಿಗಳು (ಉದಾ. 1234)",
+    "Please enter your name.": "ದಯವಿಟ್ಟು ನಿಮ್ಮ ಹೆಸರನ್ನು ನಮೂದಿಸಿ.",
+    "Please enter a 4-digit PIN (numbers only).": "ದಯವಿಟ್ಟು 4-ಅಂಕಿಯ ಪಿನ್ ನಮೂದಿಸಿ (ಸಂಖ್ಯೆಗಳು ಮಾತ್ರ).",
 
     // Settings & About
     "Player & Accessibility Settings": "ಆಟಗಾರ ಮತ್ತು ಪ್ರವೇಶ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
@@ -509,6 +519,16 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     "Listening... say A, B, C, D, or the answer.": "सुन रहा है... A, B, C, D या उत्तर बोलें।",
     "Voice recognition is not supported in this browser. Please tap an option or use keys A–D.":
       "इस ब्राउज़र में आवाज़ पहचान समर्थित नहीं है। कृपया विकल्प चुनें या A–D कुंजियों का उपयोग करें।",
+    Player: "खिलाड़ी",
+    Caregiver: "देखभालकर्ता",
+    "Please wait...": "कृपया प्रतीक्षा करें...",
+    "Create Player Account": "खिलाड़ी खाता बनाएँ",
+    "Sign In as Player": "खिलाड़ी के रूप में साइन इन करें",
+    "Create Caregiver Account": "देखभालकर्ता खाता बनाएँ",
+    "Sign In as Caregiver": "देखभालकर्ता के रूप में साइन इन करें",
+    "4 digits (e.g. 1234)": "4 अंक (जैसे 1234)",
+    "Please enter your name.": "कृपया अपना नाम दर्ज करें।",
+    "Please enter a 4-digit PIN (numbers only).": "कृपया 4-अंकीय पिन दर्ज करें (केवल अंक)।",
 
     // Settings & About
     "Player & Accessibility Settings": "खिलाड़ी और सुगम्यता सेटिंग्स",

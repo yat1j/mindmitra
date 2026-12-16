@@ -65,6 +65,13 @@
   border-color: #F7C948;
   outline: none;
 }
+.pixel-input:-webkit-autofill,
+.pixel-input:-webkit-autofill:hover,
+.pixel-input:-webkit-autofill:focus {
+  -webkit-text-fill-color: #FFFDF7;
+  -webkit-box-shadow: 0 0 0 1000px #211433 inset;
+  transition: background-color 5000s ease-in-out 0s;
+}
 
 .pixel-btn-gold,
 .pixel-btn-sky,

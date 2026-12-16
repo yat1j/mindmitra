@@ -36,11 +36,11 @@ export function RoleLanding() {
     const trimmedName = displayName.trim();
     const cleanedPin = pin.trim();
     if (!trimmedName) {
-      setError("Please enter your name.");
+      setError(tr(language, "Please enter your name."));
       return;
     }
     if (!/^\d{4}$/.test(cleanedPin)) {
-      setError("Please enter a 4-digit PIN (numbers only).");
+      setError(tr(language, "Please enter a 4-digit PIN (numbers only)."));
       return;
     }
     setSubmitting(true);
@@ -207,7 +207,7 @@ export function RoleLanding() {
                 {tr(language, "Back")}
               </button>
               <span className="font-pixel text-xs uppercase px-3 py-1 rounded-full bg-[#F7C948]/20 text-[#FDE68A] border border-[#F7C948]/40">
-                {selectedRole === "player" ? "Player" : "Caregiver"}
+                {tr(language, selectedRole === "player" ? "Player" : "Caregiver")}
               </span>
             </div>
 
@@ -295,7 +295,7 @@ export function RoleLanding() {
                     maxLength={4}
                     value={pin}
                     onChange={(e) => setPin(e.target.value.replace(/\D/g, "").slice(0, 4))}
-                    placeholder="4 digits (e.g. 1234)"
+                    placeholder={tr(language, "4 digits (e.g. 1234)")}
                     className="pixel-input min-h-[48px] w-full px-4 py-2 pr-24 text-lg tracking-widest"
                     required
                   />
@@ -334,10 +334,10 @@ export function RoleLanding() {
                 {submitting && <Loader2 className="w-5 h-5 animate-spin" aria-hidden="true" />}
                 <span>
                   {submitting
-                    ? "Please wait..."
+                    ? tr(language, "Please wait...")
                     : authMode === "register"
-                    ? `Create ${selectedRole === "player" ? "Player" : "Caregiver"} Account`
-                    : `Sign In as ${selectedRole === "player" ? "Player" : "Caregiver"}`}
+                    ? tr(language, selectedRole === "player" ? "Create Player Account" : "Create Caregiver Account")
+                    : tr(language, selectedRole === "player" ? "Sign In as Player" : "Sign In as Caregiver")}
                 </span>
               </button>
             </form>
