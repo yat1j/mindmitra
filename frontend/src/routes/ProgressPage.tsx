@@ -216,7 +216,10 @@ export function ProgressPage() {
             </div>
             {progress.strongest_activity && (
               <p className="p-4 rounded-xl bg-[#1E473D] border border-[#2FB986] text-[#FFFDF7] font-semibold">
-                Your highest average so far is in {progress.strongest_activity}. Keep exploring all five activities at your own pace.
+                {tr(
+                  language,
+                  "Your highest average so far is in {activity}. Keep exploring all five activities at your own pace."
+                ).replace("{activity}", tr(language, progress.strongest_activity))}
               </p>
             )}
           </motion.section>

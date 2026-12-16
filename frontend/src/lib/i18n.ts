@@ -272,6 +272,8 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     Duration: "ಅವಧಿ",
     "These figures describe game practice only. They are not clinical measurements and cannot diagnose or track dementia.":
       "ಈ ಅಂಕಿಅಂಶಗಳು ಆಟದ ಅಭ್ಯಾಸವನ್ನು ಮಾತ್ರ ವಿವರಿಸುತ್ತವೆ. ಇವು ವೈದ್ಯಕೀಯ ಅಳತೆಗಳಲ್ಲ ಮತ್ತು ಯಾವುದೇ ರೋಗವನ್ನು ಪತ್ತೆಹಚ್ಚುವುದಿಲ್ಲ.",
+    "Your highest average so far is in {activity}. Keep exploring all five activities at your own pace.":
+      "ಇದುವರೆಗೆ ನಿಮ್ಮ ಅತ್ಯಧಿಕ ಸರಾಸರಿ {activity} ನಲ್ಲಿದೆ. ನಿಮ್ಮದೇ ವೇಗದಲ್ಲಿ ಎಲ್ಲಾ ಐದು ಚಟುವಟಿಕೆಗಳನ್ನು ಆನಂದಿಸುತ್ತಿರಿ.",
 
     // Settings & About
     "Player & Accessibility Settings": "ಆಟಗಾರ ಮತ್ತು ಪ್ರವೇಶ ಸೆಟ್ಟಿಂಗ್‌ಗಳು",
@@ -553,6 +555,8 @@ const TRANSLATIONS: Record<Language, Record<string, string>> = {
     Duration: "अवधि",
     "These figures describe game practice only. They are not clinical measurements and cannot diagnose or track dementia.":
       "ये आँकड़े केवल खेल अभ्यास को दर्शाते हैं। ये चिकित्सीय माप नहीं हैं और किसी बीमारी का निदान नहीं करते।",
+    "Your highest average so far is in {activity}. Keep exploring all five activities at your own pace.":
+      "अब तक आपका सबसे अच्छा औसत {activity} में रहा है। अपनी गति से सभी पाँच गतिविधियों का अभ्यास जारी रखें।",
 
     // Settings & About
     "Player & Accessibility Settings": "खिलाड़ी और सुगम्यता सेटिंग्स",
