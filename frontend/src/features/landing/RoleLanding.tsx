@@ -180,7 +180,7 @@ export function RoleLanding() {
                 <button
                   type="button"
                   onClick={() => openRoleForm("caregiver", "login")}
-                  className="min-h-[48px] w-full px-5 py-2.5 rounded-full border-2 border-[#7E63A8] bg-[#231636] hover:border-[#F7C948] hover:bg-[#2F1E47] font-bold text-base text-[#FFFDF7] transition-colors"
+                  className="pixel-btn-plum min-h-[48px] w-full px-5 py-2.5 text-base"
                 >
                   {tr(language, "Sign in as a caregiver")}
                 </button>

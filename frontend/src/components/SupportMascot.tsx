@@ -57,21 +57,17 @@ const MASCOT_COPY: Record<
   },
 };
 
-function PixelOwl({ size = 34 }: { size?: number }) {
+function MascotLogo({ size = 36 }: { size?: number }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 16 16" shapeRendering="crispEdges" aria-hidden="true">
-      <rect x="3" y="2" width="2" height="2" fill="#FDE68A" />
-      <rect x="11" y="2" width="2" height="2" fill="#FDE68A" />
-      <rect x="3" y="4" width="10" height="9" fill="#5E8BF4" />
-      <rect x="4" y="5" width="8" height="7" fill="#7CA3FF" />
-      <rect x="4" y="6" width="3" height="3" fill="#FFFDF7" />
-      <rect x="9" y="6" width="3" height="3" fill="#FFFDF7" />
-      <rect x="5" y="7" width="1" height="1" fill="#1F1833" />
-      <rect x="10" y="7" width="1" height="1" fill="#1F1833" />
-      <rect x="7" y="9" width="2" height="2" fill="#F7C948" />
-      <rect x="5" y="13" width="2" height="1" fill="#F7C948" />
-      <rect x="9" y="13" width="2" height="1" fill="#F7C948" />
-    </svg>
+    <img
+      src="/mitra-mascot.jpg"
+      alt=""
+      aria-hidden="true"
+      width={size}
+      height={size}
+      style={{ width: size, height: size }}
+      className="rounded-full object-cover border-2 border-[#170F26] bg-[#FFFDF7] shrink-0"
+    />
   );
 }
 
@@ -216,7 +212,7 @@ export function SupportMascot() {
             {/* Header */}
             <div className="bg-[#211433] border-b border-[#63498C] px-4 py-3 flex items-center justify-between gap-2">
               <div className="flex items-center gap-2.5 min-w-0">
-                <PixelOwl size={30} />
+                <MascotLogo size={36} />
                 <div className="min-w-0">
                   <h2 className="font-pixel text-sm text-[#FDE68A] truncate">{copy.title}</h2>
                   <p className="text-xs text-[#D8C7F2] truncate">{copy.subtitle}</p>
@@ -337,9 +333,9 @@ export function SupportMascot() {
         type="button"
         onClick={() => setOpen((o) => !o)}
         aria-expanded={open}
-        className="pixel-btn-gold min-h-[52px] px-4 py-2 flex items-center gap-2.5 shadow-xl"
+        className="pixel-btn-gold min-h-[54px] pl-2.5 pr-4 py-1.5 flex items-center gap-2.5 shadow-xl"
       >
-        <PixelOwl size={28} />
+        <MascotLogo size={38} />
         <span className="font-pixel text-sm">{copy.buttonLabel}</span>
       </button>
     </div>
