@@ -59,7 +59,7 @@ def ask_mitra(
     question: str,
     language: str,
     groq_api_key: str,
-    groq_model: str = "llama-3.1-8b-instant",
+    groq_model: str = "openai/gpt-oss-20b",
 ) -> tuple[str, str]:
     """Ask the Groq LLM assistant about MindMitra, with a deterministic multilingual fallback."""
     cleaned = question.strip()
