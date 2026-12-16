@@ -218,6 +218,7 @@ export const api = {
       hints_used: number;
       attempt_count: number;
       paused_or_unfocused: boolean;
+      language?: Language;
     }
   ) =>
     request<AnswerSubmitResult>(`/api/sessions/${sessionId}/answers`, {

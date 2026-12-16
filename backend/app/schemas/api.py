@@ -244,6 +244,7 @@ class AnswerSubmitRequest(BaseModel):
     hints_used: int = Field(default=0, ge=0, le=5)
     attempt_count: int = Field(default=1, ge=1, le=5)
     paused_or_unfocused: bool = False
+    language: LanguageCode | None = None
 
 
 class AnswerSubmitResponse(BaseModel):

@@ -606,11 +606,15 @@ class GameService:
         session = self.repo.get_session(household_id, session_id)
         if not session:
             raise HTTPException(status_code=status.HTTP_404_NOT_FOUND, detail="Session not found.")
+        active_lang = payload.language or session.language
+        if payload.language and payload.language != session.language:
+            session.language = payload.language
+            self.repo.update_session(session)
 
         existing = self.repo.get_answer_event(payload.event_id)
         if existing:
             q = QUESTION_BY_ID[existing.question_id]
-            loc = q.for_language(session.language)
+            loc = q.for_language(active_lang)
             skill_states = self.repo.get_skill_states(session.profile_id)
             st = skill_states.get(existing.skill)
             correct_idx_in_order = (
@@ -654,7 +658,7 @@ class GameService:
         original_selected = order[payload.selected_index]
         is_correct = original_selected == q.correct_index
         correct_client_index = order.index(q.correct_index)
-        loc = q.for_language(session.language)
+        loc = q.for_language(active_lang)
 
         event = AnswerEvent(
             event_id=payload.event_id,

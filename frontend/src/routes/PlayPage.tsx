@@ -83,12 +83,27 @@ export function PlayPage() {
     return () => cancelSpeech();
   }, []);
 
-  // Re-fetch current question in the new language if the user switches language mid-session
+  // Re-fetch current question (and feedback if shown) in the new language if switched mid-session
   useEffect(() => {
     if (!session || session.status === "completed" || session.language === language) return;
     cancelSpeech();
     void api.getSession(session.id, language).then(setSession).catch(() => {});
-  }, [language, session]);
+    if (feedback && session.current_question && selectedOption !== null) {
+      void api
+        .submitAnswer(session.id, {
+          event_id: eventIdRef.current,
+          question_id: session.current_question.id,
+          selected_index: selectedOption,
+          response_time_ms: 1000,
+          hints_used: hintsUsed,
+          attempt_count: 1,
+          paused_or_unfocused: paused || unfocusedDuringQuestionRef.current,
+          language,
+        })
+        .then(setFeedback)
+        .catch(() => {});
+    }
+  }, [language, session, feedback, selectedOption, hintsUsed, paused]);
 
   // Track tab blur so paused/unfocused time doesn't skew adaptive response-time stats
   useEffect(() => {
@@ -221,6 +236,7 @@ export function PlayPage() {
         hints_used: hintsUsed,
         attempt_count: 1,
         paused_or_unfocused: paused || unfocusedDuringQuestionRef.current,
+        language,
       });
       setFeedback(result);
       if (voiceFeedback) {
